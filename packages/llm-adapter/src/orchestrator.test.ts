@@ -42,9 +42,9 @@ const mockInput: RecommendationInput = {
 };
 
 const mockCatalog: MovieReference[] = [
-  { id: 550, title: 'Fight Club' },
-  { id: 27205, title: 'Inception' },
-  { id: 157336, title: 'Interstellar' },
+  { id: 550, title: 'Fight Club', mediaType: 'movie' },
+  { id: 27205, title: 'Inception', mediaType: 'movie' },
+  { id: 157336, title: 'Interstellar', mediaType: 'movie' },
 ];
 
 function validLLMResponse(): RawLLMResponse {

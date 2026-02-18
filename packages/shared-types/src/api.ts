@@ -22,8 +22,8 @@ export const RecommendRequestSchema = z.object({
   /** Max recommendations to return. */
   maxResults: z.number().int().min(1).max(20).default(5),
 
-  /** Language for results. */
-  language: z.string().length(2).default('en'),
+  /** Language for results (ISO 639-1 or BCP-47). */
+  language: z.string().min(2).max(5).default('en'),
 
   /** Movie IDs the user has already seen. */
   excludeMovieIds: z.array(z.number().int().positive()).default([]),

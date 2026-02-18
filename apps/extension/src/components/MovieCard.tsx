@@ -1,9 +1,11 @@
-import { Star } from 'lucide-react';
+import { Star, Film, Tv } from 'lucide-react';
 import { Badge } from './ui/Badge';
 import { Card } from './ui/Card';
+import { useI18n } from '../hooks/useI18n';
 
 interface MovieCardProps {
   title: string;
+  mediaType?: 'movie' | 'tv';
   posterPath: string | null;
   releaseDate: string;
   voteAverage: number;
@@ -17,11 +19,13 @@ interface MovieCardProps {
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w185';
 
 /**
- * Movie recommendation card with poster, details, and AI explanation.
+ * Media recommendation card with poster, details, and AI explanation.
+ * Supports both movies and TV series.
  * Animated entrance with staggered delay.
  */
 export function MovieCard({
   title,
+  mediaType = 'movie',
   posterPath,
   releaseDate,
   voteAverage,
@@ -31,9 +35,11 @@ export function MovieCard({
   genres,
   index,
 }: MovieCardProps) {
+  const { t } = useI18n();
   const year = releaseDate?.slice(0, 4) ?? '—';
   const imageUrl = posterPath ? `${TMDB_IMAGE_BASE}${posterPath}` : null;
   const confidencePercent = Math.round(confidence * 100);
+  const isTV = mediaType === 'tv';
 
   return (
     <Card
@@ -52,7 +58,7 @@ export function MovieCard({
             />
           ) : (
             <div className="flex h-full items-center justify-center text-xs text-muted-foreground">
-              No poster
+              {t('movie.noPoster')}
             </div>
           )}
 
@@ -69,6 +75,15 @@ export function MovieCard({
           </div>
 
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            {/* Media type badge */}
+            <span className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium ${
+              isTV
+                ? 'bg-violet-500/10 text-violet-600 dark:text-violet-400'
+                : 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
+            }`}>
+              {isTV ? <Tv className="h-2.5 w-2.5" /> : <Film className="h-2.5 w-2.5" />}
+              {isTV ? t('media.tv') : t('media.movie')}
+            </span>
             <span>{year}</span>
             <span>•</span>
             <div className="flex items-center gap-0.5">

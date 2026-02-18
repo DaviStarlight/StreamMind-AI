@@ -13,19 +13,20 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@streammind/shared-types": "workspace:*",
-    "@streammind/llm-adapter": "workspace:*",
-    "@streammind/catalog-core": "workspace:*",
-    "@streammind/recommendation-core": "workspace:*",
     "@fastify/cors": "^9.0.0",
     "@fastify/helmet": "^11.0.0",
     "@fastify/rate-limit": "^9.0.0",
+    "@streammind/catalog-core": "workspace:*",
+    "@streammind/llm-adapter": "workspace:*",
+    "@streammind/recommendation-core": "workspace:*",
+    "@streammind/shared-types": "workspace:*",
     "dotenv": "^16.4.0",
     "fastify": "^4.26.0",
     "zod": "^3.22.0"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
+    "pino-pretty": "^13.1.3",
     "rimraf": "^5.0.0",
     "tsx": "^4.7.0",
     "typescript": "^5.4.0",

@@ -34,13 +34,14 @@ interface ApiResponse<T> {
 
 export interface RecommendationResult {
   recommendations: Array<{
-    movie: { id: number; title: string };
+    movie: { id: number; title: string; mediaType?: string };
     confidence: number;
     reason: string;
     tags: string[];
   }>;
   enrichedMovies: Array<{
     id: number;
+    mediaType?: string;
     title: string;
     overview: string;
     releaseDate: string;
@@ -56,7 +57,7 @@ export interface RecommendationResult {
 }
 
 /**
- * Request movie recommendations from the backend.
+ * Request movie/TV recommendations from the backend.
  */
 export async function fetchRecommendations(
   params: RecommendParams,

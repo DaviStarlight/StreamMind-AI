@@ -37,8 +37,8 @@ export const RecommendationInputSchema = z.object({
   /** Maximum number of recommendations to return. */
   maxResults: z.number().int().min(1).max(20).default(5),
 
-  /** Optional user language preference (ISO 639-1). */
-  language: z.string().length(2).default('en'),
+  /** Optional user language preference (ISO 639-1 or BCP-47 tag). */
+  language: z.string().min(2).max(5).default('en'),
 });
 
 /**

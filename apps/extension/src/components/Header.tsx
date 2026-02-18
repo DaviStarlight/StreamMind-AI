@@ -1,5 +1,7 @@
 import { Settings, Sparkles, Unplug } from 'lucide-react';
 import { Button } from './ui/Button';
+import { LanguageToggle } from './ui/LanguageToggle';
+import { useI18n } from '../hooks/useI18n';
 
 interface HeaderProps {
   isConfigured: boolean;
@@ -7,9 +9,11 @@ interface HeaderProps {
 }
 
 /**
- * Extension header with logo and settings toggle.
+ * Extension header with logo, language toggle, and settings.
  */
 export function Header({ isConfigured, onSettingsClick }: HeaderProps) {
+  const { t } = useI18n();
+
   return (
     <header className="flex items-center justify-between border-b border-border px-4 py-3">
       <div className="flex items-center gap-2">
@@ -24,10 +28,11 @@ export function Header({ isConfigured, onSettingsClick }: HeaderProps) {
         {isConfigured && (
           <div className="mr-1 flex items-center gap-1">
             <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span className="text-[10px] text-muted-foreground">Connected</span>
+            <span className="text-[10px] text-muted-foreground">{t('header.connected')}</span>
           </div>
         )}
-        <Button variant="ghost" size="icon" onClick={onSettingsClick} aria-label="Settings">
+        <LanguageToggle />
+        <Button variant="ghost" size="icon" onClick={onSettingsClick} aria-label={t('header.settings')}>
           {isConfigured ? (
             <Settings className="h-4 w-4 text-muted-foreground" />
           ) : (

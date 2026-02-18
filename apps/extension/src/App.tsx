@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { SetupView } from './views/SetupView';
 import { SearchView } from './views/SearchView';
 import { useApiKey } from './hooks/useApiKey';
+import { I18nProvider } from './hooks/useI18n';
 
 /**
  * Root application component.
@@ -12,6 +13,14 @@ import { useApiKey } from './hooks/useApiKey';
  * - API key saved → Show Search view (recommendation flow)
  */
 export function App() {
+  return (
+    <I18nProvider>
+      <AppContent />
+    </I18nProvider>
+  );
+}
+
+function AppContent() {
   const { apiKey, provider, model, saveConfig, clearConfig, isLoading } = useApiKey();
   const [view, setView] = useState<'setup' | 'search'>('search');
 

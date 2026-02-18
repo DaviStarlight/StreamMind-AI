@@ -1,5 +1,6 @@
 import { AlertCircle, WifiOff, KeyRound, RefreshCw } from 'lucide-react';
 import { Button } from './ui/Button';
+import { useI18n } from '../hooks/useI18n';
 
 interface ErrorStateProps {
   error: string;
@@ -10,6 +11,7 @@ interface ErrorStateProps {
  * Error display with contextual icons and retry action.
  */
 export function ErrorState({ error, onRetry }: ErrorStateProps) {
+  const { t } = useI18n();
   const isNetwork = error.toLowerCase().includes('network') || error.toLowerCase().includes('backend');
   const isApiKey = error.toLowerCase().includes('api key') || error.toLowerCase().includes('401');
 
@@ -22,14 +24,14 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
       </div>
 
       <div>
-        <h3 className="text-sm font-medium">Something went wrong</h3>
+        <h3 className="text-sm font-medium">{t('error.title')}</h3>
         <p className="mt-1 text-xs text-muted-foreground">{error}</p>
       </div>
 
       {onRetry && (
         <Button variant="outline" size="sm" onClick={onRetry}>
           <RefreshCw className="mr-1.5 h-3 w-3" />
-          Try again
+          {t('error.retry')}
         </Button>
       )}
     </div>

@@ -3,6 +3,7 @@ import { KeyRound, Eye, EyeOff, Plug } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Card, CardContent, CardHeader } from '../components/ui/Card';
+import { useI18n } from '../hooks/useI18n';
 
 interface SetupViewProps {
   onSave: (apiKey: string, provider: string, model: string) => void;
@@ -21,6 +22,7 @@ export function SetupView({ onSave }: SetupViewProps) {
   const [provider, setProvider] = useState('openai');
   const [model, setModel] = useState('gpt-4o-mini');
   const [showKey, setShowKey] = useState(false);
+  const { t } = useI18n();
 
   const isValid = apiKey.trim().length > 10;
 
@@ -38,9 +40,9 @@ export function SetupView({ onSave }: SetupViewProps) {
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
           <KeyRound className="h-6 w-6 text-primary" />
         </div>
-        <h2 className="text-lg font-semibold">Connect Your AI</h2>
+        <h2 className="text-lg font-semibold">{t('setup.title')}</h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Bring your own API key. It's stored locally and never sent to our servers.
+          {t('setup.subtitle')}
         </p>
       </div>
 
@@ -49,7 +51,7 @@ export function SetupView({ onSave }: SetupViewProps) {
         {/* Provider Selection */}
         <Card>
           <CardHeader>
-            <label className="text-xs font-medium text-muted-foreground">Provider</label>
+            <label className="text-xs font-medium text-muted-foreground">{t('setup.provider')}</label>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-3 gap-2">
@@ -76,7 +78,7 @@ export function SetupView({ onSave }: SetupViewProps) {
                   className="rounded-md border border-border px-3 py-2 text-xs text-muted-foreground/50 cursor-not-allowed"
                 >
                   {p === 'anthropic' ? 'Anthropic' : 'Google'}
-                  <span className="ml-0.5 text-[9px]">soon</span>
+                  <span className="ml-0.5 text-[9px]">{t('setup.soon')}</span>
                 </button>
               ))}
             </div>
@@ -86,7 +88,7 @@ export function SetupView({ onSave }: SetupViewProps) {
         {/* API Key */}
         <Card>
           <CardHeader>
-            <label className="text-xs font-medium text-muted-foreground">API Key</label>
+            <label className="text-xs font-medium text-muted-foreground">{t('setup.apiKey')}</label>
           </CardHeader>
           <CardContent>
             <div className="relative">
@@ -112,7 +114,7 @@ export function SetupView({ onSave }: SetupViewProps) {
         {/* Model */}
         <Card>
           <CardHeader>
-            <label className="text-xs font-medium text-muted-foreground">Model</label>
+            <label className="text-xs font-medium text-muted-foreground">{t('setup.model')}</label>
           </CardHeader>
           <CardContent>
             <select
@@ -120,10 +122,10 @@ export function SetupView({ onSave }: SetupViewProps) {
               onChange={(e) => setModel(e.target.value)}
               className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
             >
-              <option value="gpt-4o-mini">GPT-4o Mini (Fast & Affordable)</option>
-              <option value="gpt-4o">GPT-4o (Best Quality)</option>
-              <option value="gpt-4-turbo">GPT-4 Turbo</option>
-              <option value="gpt-3.5-turbo">GPT-3.5 Turbo (Cheapest)</option>
+              <option value="gpt-4o-mini">{t('setup.model.gpt4omini')}</option>
+              <option value="gpt-4o">{t('setup.model.gpt4o')}</option>
+              <option value="gpt-4-turbo">{t('setup.model.gpt4turbo')}</option>
+              <option value="gpt-3.5-turbo">{t('setup.model.gpt35turbo')}</option>
             </select>
           </CardContent>
         </Card>
@@ -131,12 +133,12 @@ export function SetupView({ onSave }: SetupViewProps) {
         {/* Submit */}
         <Button type="submit" disabled={!isValid} className="w-full">
           <Plug className="mr-2 h-4 w-4" />
-          Connect
+          {t('setup.connect')}
         </Button>
 
         {/* Security note */}
         <p className="text-center text-[10px] text-muted-foreground/60">
-          🔒 Your key is encrypted and stored locally. Never sent to StreamMind servers.
+          {t('setup.security')}
         </p>
       </form>
     </div>

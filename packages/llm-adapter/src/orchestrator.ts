@@ -32,7 +32,7 @@ interface OrchestratorConfig {
 }
 
 const DEFAULT_CONFIG: OrchestratorConfig = {
-  maxRetries: 1,
+  maxRetries: 3,
   minValidItems: 1,
 };
 
@@ -103,6 +103,9 @@ export class LLMOrchestrator {
         const validationResult = this.responseValidator.validate(rawResponse.content, validMovieIds);
 
         if (!validationResult) {
+          console.warn(
+            `[LLMOrchestrator] Attempt ${attempt + 1}: invalid JSON structure. finishReason=${rawResponse.finishReason}, contentLength=${rawResponse.content.length}`,
+          );
           throw new LLMOrchestratorError(
             `LLM returned invalid JSON structure (attempt ${attempt + 1})`,
             'VALIDATION_FAILED',

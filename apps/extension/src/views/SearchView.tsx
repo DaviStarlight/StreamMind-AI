@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, Sparkles, Clock, Zap } from 'lucide-react';
+import { Search, Sparkles, Clock, Zap, Film, Tv } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { MovieCard } from '../components/MovieCard';
@@ -7,6 +7,10 @@ import { ErrorState } from '../components/ErrorState';
 import { RecommendationsSkeleton } from '../components/ui/Skeleton';
 import { Badge } from '../components/ui/Badge';
 import { useRecommendations } from '../hooks/useRecommendations';
+import { useI18n } from '../hooks/useI18n';
+import { getExampleQueries } from '../lib/i18n';
+
+const RESULT_COUNT_OPTIONS = [5, 10, 15, 20] as const;
 
 interface SearchViewProps {
   apiKey: string;
@@ -15,33 +19,29 @@ interface SearchViewProps {
   onDisconnect: () => void;
 }
 
-const EXAMPLE_QUERIES = [
-  'Mind-bending sci-fi like Inception',
-  'Feel-good comedies for a rainy day',
-  'Dark psychological thrillers',
-  'Animated movies for adults',
-];
-
 /**
- * Main search view — where users discover movies.
+ * Main search view — where users discover movies & TV series.
  */
 export function SearchView({ apiKey, provider, model, onDisconnect: _onDisconnect }: SearchViewProps) {
   const [query, setQuery] = useState('');
-  const { results, isLoading, error, search, clear: _clear } = useRecommendations(apiKey, provider, model);
+  const [maxResults, setMaxResults] = useState<number>(5);
+  const { t, locale } = useI18n();
+  const { results, isLoading, error, search, clear: _clear } = useRecommendations(apiKey, provider, model, locale);
+  const exampleQueries = getExampleQueries(locale);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    search(query);
+    search(query, maxResults);
   };
 
   const handleExampleClick = (example: string) => {
     setQuery(example);
-    search(example);
+    search(example, maxResults);
   };
 
   return (
     <div className="flex flex-col">
-      {/* Search Bar */}
+      {/* Search Bar + Controls */}
       <form onSubmit={handleSubmit} className="border-b border-border p-4">
         <div className="flex gap-2">
           <div className="relative flex-1">
@@ -49,7 +49,7 @@ export function SearchView({ apiKey, provider, model, onDisconnect: _onDisconnec
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="What kind of movie are you in the mood for?"
+              placeholder={t('search.placeholder')}
               className="pl-9"
               disabled={isLoading}
             />
@@ -58,16 +58,37 @@ export function SearchView({ apiKey, provider, model, onDisconnect: _onDisconnec
             <Sparkles className="h-4 w-4" />
           </Button>
         </div>
+
+        {/* Result Count Selector */}
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-xs text-muted-foreground">{t('search.resultCount')}:</span>
+          <div className="flex gap-1">
+            {RESULT_COUNT_OPTIONS.map((count) => (
+              <button
+                key={count}
+                type="button"
+                onClick={() => setMaxResults(count)}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                  maxResults === count
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground'
+                }`}
+              >
+                {count}
+              </button>
+            ))}
+          </div>
+        </div>
       </form>
 
       {/* Content Area */}
       <div className="flex-1 overflow-y-auto">
         {/* Loading State */}
-        {isLoading && <RecommendationsSkeleton count={3} />}
+        {isLoading && <RecommendationsSkeleton count={Math.min(maxResults, 5)} />}
 
         {/* Error State */}
         {error && !isLoading && (
-          <ErrorState error={error} onRetry={() => search(query)} />
+          <ErrorState error={error} onRetry={() => search(query, maxResults)} />
         )}
 
         {/* Results */}
@@ -86,16 +107,45 @@ export function SearchView({ apiKey, provider, model, onDisconnect: _onDisconnec
                 </div>
                 {results.tokensUsed && <span>{results.tokensUsed} tokens</span>}
               </div>
-              <span>{results.recommendations.length} results</span>
+              <div className="flex items-center gap-1.5">
+                {/* Count movies vs TV */}
+                {(() => {
+                  const movieCount = results.recommendations.filter(
+                    (r) => !r.movie.mediaType || r.movie.mediaType === 'movie'
+                  ).length;
+                  const tvCount = results.recommendations.filter(
+                    (r) => r.movie.mediaType === 'tv'
+                  ).length;
+                  return (
+                    <>
+                      {movieCount > 0 && (
+                        <span className="flex items-center gap-0.5">
+                          <Film className="h-3 w-3" />
+                          {movieCount}
+                        </span>
+                      )}
+                      {tvCount > 0 && (
+                        <span className="flex items-center gap-0.5">
+                          <Tv className="h-3 w-3" />
+                          {tvCount}
+                        </span>
+                      )}
+                    </>
+                  );
+                })()}
+                <span>{results.recommendations.length} {t('search.results')}</span>
+              </div>
             </div>
 
-            {/* Movie Cards */}
+            {/* Media Cards */}
             {results.recommendations.map((rec, index) => {
               const enriched = results.enrichedMovies?.find((m) => m.id === rec.movie.id);
+              const mediaType = rec.movie.mediaType ?? enriched?.mediaType ?? 'movie';
               return (
                 <MovieCard
-                  key={rec.movie.id}
+                  key={`${mediaType}-${rec.movie.id}`}
                   title={rec.movie.title}
+                  mediaType={mediaType as 'movie' | 'tv'}
                   posterPath={enriched?.posterPath ?? null}
                   releaseDate={enriched?.releaseDate ?? ''}
                   voteAverage={enriched?.voteAverage ?? 0}
@@ -117,14 +167,14 @@ export function SearchView({ apiKey, provider, model, onDisconnect: _onDisconnec
               <Sparkles className="h-6 w-6 text-primary" />
             </div>
             <div className="text-center">
-              <h3 className="text-sm font-medium">Discover your next movie</h3>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Describe what you're in the mood for, and AI will find the perfect match.
+              <h3 className="text-sm font-medium">{t('search.discover.title')}</h3>
+              <p className="mt-1 text-xs text-muted-foreground max-w-[280px]">
+                {t('search.discover.subtitle')}
               </p>
             </div>
 
             <div className="flex flex-wrap justify-center gap-2">
-              {EXAMPLE_QUERIES.map((q) => (
+              {exampleQueries.map((q) => (
                 <button
                   key={q}
                   onClick={() => handleExampleClick(q)}

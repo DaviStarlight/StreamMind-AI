@@ -58,7 +58,7 @@ export function recommendRoute(app: FastifyInstance, config: AppConfig): void {
         provider: body.provider,
         apiKey: body.apiKey,
         model: body.model,
-        maxTokens: 2048,
+        maxTokens: 4096,
         temperature: 0.3,
         timeoutMs: 30000,
       }, {
