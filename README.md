@@ -213,7 +213,7 @@ We welcome contributions! Please read our [Contributing Guide](.github/CONTRIBUT
 
 ## License
 
-MIT © StreamMind AI Contributors
+Copyright © 2026 [DaviStarlight](https://github.com/DaviStarlight/). All rights reserved. See [LICENSE](LICENSE) for details.
 
 ---
 

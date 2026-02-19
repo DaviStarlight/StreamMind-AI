@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "description": "AI-powered streaming discovery layer built with a scalable architecture.",
-  "author": "StreamMind AI Contributors",
-  "license": "MIT",
+  "author": "DaviStarlight (https://github.com/DaviStarlight/)",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=18.0.0",
     "pnpm": ">=8.0.0"
