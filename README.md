@@ -48,34 +48,34 @@ StreamMind implements:
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│                   Chrome Extension                    │
-│  React + TypeScript + Tailwind + Manifest V3          │
+│                   Chrome Extension                   │
+│  React + TypeScript + Tailwind + Manifest V3         │
 │                                                      │
-│  ┌─────────┐  ┌───────────┐  ┌──────────────┐       │
-│  │ Setup   │  │  Search   │  │  Movie Cards │       │
-│  │ (BYOK)  │  │   View    │  │  (Results)   │       │
-│  └─────────┘  └─────┬─────┘  └──────────────┘       │
+│   ┌─────────┐  ┌───────────┐  ┌──────────────┐       │
+│   │ Setup   │  │  Search   │  │  Movie Cards │       │
+│   │ (BYOK)  │  │   View    │  │  (Results)   │       │
+│   └─────────┘  └─────┬─────┘  └──────────────┘       │
 └──────────────────────┼───────────────────────────────┘
                        │ HTTP (API Key per-request)
 ┌──────────────────────┼───────────────────────────────┐
-│                Backend API (Fastify)                  │
+│                Backend API (Fastify)                 │
 │                                                      │
 │  ┌─────────────────┐  ┌──────────────────────────┐   │
 │  │ Recommendation  │  │    Input Sanitization    │   │
-│  │    Service      │  │  (Prompt Injection Guard) │   │
+│  │    Service      │  │ (Prompt Injection Guard) │   │
 │  └────────┬────────┘  └──────────────────────────┘   │
 │           │                                          │
 │  ┌────────┴────────┐  ┌──────────────────────────┐   │
-│  │  LLM Orchestrator│  │   Catalog Service       │   │
-│  │  (Retry + Validate)│ │   (TMDB Adapter)       │   │
+│  │ LLM Orchestrator│  │      Catalog Service     │   │
+│  │(Retry+Validate) │  │      (TMDB Adapter)      │   │
 │  └────────┬────────┘  └──────────────────────────┘   │
 │           │                                          │
 │  ┌────────┴────────────────────────────────────┐     │
 │  │         LLM Provider Interface              │     │
-│  │  ┌──────────┐ ┌───────────┐ ┌──────────┐   │     │
-│  │  │ OpenAI   │ │ Anthropic │ │  Google  │   │     │
-│  │  │ Adapter  │ │  (TODO)   │ │  (TODO)  │   │     │
-│  │  └──────────┘ └───────────┘ └──────────┘   │     │
+│  │  ┌──────────┐ ┌───────────┐ ┌──────────┐    │     │
+│  │  │ OpenAI   │ │ Anthropic │ │  Google  │    │     │
+│  │  │ Adapter  │ │  (TODO)   │ │  (TODO)  │    │     │
+│  │  └──────────┘ └───────────┘ └──────────┘    │     │
 │  └─────────────────────────────────────────────┘     │
 └──────────────────────────────────────────────────────┘
 ```
