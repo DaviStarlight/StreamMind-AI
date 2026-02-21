@@ -10,59 +10,59 @@ StreamMind AI follows a **modular monorepo** architecture with clear package bou
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                     PRESENTATION LAYER                       │
+│                     PRESENTATION LAYER                      │
 │                                                             │
-│  Chrome Extension (Manifest V3)                              │
-│  React + TypeScript + Vite + Tailwind CSS + shadcn/ui        │
+│  Chrome Extension (Manifest V3)                             │
+│  React + TypeScript + Vite + Tailwind CSS + shadcn/ui       │
 │                                                             │
 │  ┌─────────────┐  ┌─────────────┐  ┌───────────────────┐    │
 │  │ SetupView   │  │ SearchView  │  │ Movie Cards       │    │
 │  │ (BYOK Flow) │  │ (Query UI)  │  │ (Result Display)  │    │
 │  └─────────────┘  └──────┬──────┘  └───────────────────┘    │
-│                          │                                   │
-│  ┌───────────────────────┴──────────────────────────────┐    │
-│  │  API Client (fetch) — sends API key per-request       │    │
-│  └───────────────────────┬──────────────────────────────┘    │
+│                          │                                  │
+│  ┌───────────────────────┴──────────────────────────────┐   │
+│  │  API Client (fetch) — sends API key per-request      │   │
+│  └───────────────────────┬──────────────────────────────┘   │
 └──────────────────────────┼──────────────────────────────────┘
                            │ HTTPS
 ┌──────────────────────────┼──────────────────────────────────┐
-│                     APPLICATION LAYER                        │
+│                     APPLICATION LAYER                       │
 │                                                             │
-│  Fastify API Server                                          │
+│  Fastify API Server                                         │
 │                                                             │
-│  ┌──────────────────────────────────────────────────────┐    │
-│  │  Route Handlers (validate request, call services)     │    │
-│  │  ├── POST /api/recommend                              │    │
-│  │  └── GET  /health                                     │    │
-│  └──────────────────────┬───────────────────────────────┘    │
-│                         │                                    │
-│  ┌──────────────────────┴───────────────────────────────┐    │
-│  │  Recommendation Service (business logic coordinator)  │    │
-│  │  1. Sanitize input                                    │    │
-│  │  2. Fetch catalog → TMDB                             │    │
-│  │  3. Orchestrate LLM → OpenAI / Anthropic / Google     │    │
-│  │  4. Validate output (Zod + catalog cross-check)       │    │
-│  │  5. Enrich results with full movie details            │    │
-│  └──────────────────────────────────────────────────────┘    │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │  Route Handlers (validate request, call services)    │   │
+│  │  ├── POST /api/recommend                             │   │
+│  │  └── GET  /health                                    │   │
+│  └──────────────────────┬───────────────────────────────┘   │
+│                         │                                   │
+│  ┌──────────────────────┴───────────────────────────────┐   │
+│  │  Recommendation Service (business logic coordinator) │   │
+│  │  1. Sanitize input                                   │   │
+│  │  2. Fetch catalog → TMDB                             │   │
+│  │  3. Orchestrate LLM → OpenAI / Anthropic / Google    │   │
+│  │  4. Validate output (Zod + catalog cross-check)      │   │
+│  │  5. Enrich results with full movie details           │   │
+│  └──────────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────┘
                            │
 ┌──────────────────────────┼──────────────────────────────────┐
-│                     DOMAIN LAYER (Packages)                  │
+│                     DOMAIN LAYER (Packages)                 │
 │                                                             │
-│  ┌─────────────────┐  ┌──────────────────────────────────┐   │
-│  │ catalog-core    │  │ llm-adapter                      │   │
-│  │                 │  │                                  │   │
-│  │ CatalogProvider │  │ LLMProvider (interface)          │   │
-│  │ TMDBService     │  │ LLMOrchestrator                  │   │
-│  │ MovieNormalizer │  │ PromptBuilder                    │   │
-│  │                 │  │ ResponseValidator                │   │
-│  │                 │  │ OpenAIAdapter                    │   │
-│  └────────┬────────┘  └──────────────┬───────────────────┘   │
-│           │                          │                       │
-│  ┌────────┴──────────────────────────┴───────────────────┐   │
-│  │ shared-types                                          │   │
-│  │ Zod schemas + TypeScript types + Config schemas       │   │
-│  └───────────────────────────────────────────────────────┘   │
+│  ┌─────────────────┐  ┌──────────────────────────────────┐  │
+│  │ catalog-core    │  │ llm-adapter                      │  │
+│  │                 │  │                                  │  │
+│  │ CatalogProvider │  │ LLMProvider (interface)          │  │
+│  │ TMDBService     │  │ LLMOrchestrator                  │  │
+│  │ MovieNormalizer │  │ PromptBuilder                    │  │
+│  │                 │  │ ResponseValidator                │  │
+│  │                 │  │ OpenAIAdapter                    │  │
+│  └────────┬────────┘  └──────────────┬───────────────────┘  │
+│           │                          │                      │
+│  ┌────────┴──────────────────────────┴───────────────────┐  │
+│  │ shared-types                                          │  │
+│  │ Zod schemas + TypeScript types + Config schemas       │  │
+│  └───────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
 ```
 
